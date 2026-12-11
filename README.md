@@ -1,8 +1,19 @@
 # 📦 Olist E-commerce Delivery Analysis: SQL Project
 
+![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%2015%20Queries-003B57?logo=sqlite&logoColor=white)
+![Skills](https://img.shields.io/badge/Skills-CTEs%20%7C%20Window%20Functions-1F4E79)
+![Focus](https://img.shields.io/badge/Focus-Delivery%20%26%20Reviews-E8590C)
+![Dataset](https://img.shields.io/badge/Data-Olist%20Brazil%20E--commerce-1E9E8F)
+
 Where do deliveries and reviews go wrong? A SQL analysis of a Brazilian online marketplace: 99,441 orders, 112,650 order items and R$15.4 million of sales, written in SQLite with 15 commented queries using JOINs, CTEs and window functions.
 
 **Headline:** only **8.1%** of orders arrive late, but they produce **37.6%** of all 1-star reviews. Late orders average 2.55 stars against 4.28 for on-time orders.
+
+**Why this project stands out**
+
+- ⭐ Works on a **real, 99,441-order marketplace database** (8 tables), not a toy sample
+- ⭐ Quantifies a business problem: **8.1% of orders are late, yet they produce 37.6% of all 1-star reviews**
+- ⭐ Shows careful analysis habits: minimum group sizes, review-versus-order counting and every data caveat documented
 
 ## 📌 Project Overview
 
@@ -30,6 +41,27 @@ All amounts are in **Brazilian reais (R$)**. An order is **late** when it is del
 
 - **SQLite** (the database)
 - **DB Browser for SQLite** (writing and running the queries)
+
+## 🧰 Tools and Workflow
+
+| Stage | What I did |
+|---|---|
+| 1️⃣ Check | Row counts, order status, missing delivery dates, duplicate reviews, orders without items |
+| 2️⃣ Analyse | Delivery stages, late rates by state, month and seller, review scores, freight, revenue, payments |
+| 3️⃣ Go advanced | CTEs, `LAG` month-over-month, `RANK`, `CASE WHEN` buckets for days late |
+| 4️⃣ Document | 15 commented queries, screenshots and a full results PDF |
+
+## 💼 Skills Demonstrated
+
+| Skill | Where it was used |
+|---|---|
+| Multi-table joins on 8 tables | Orders, items, payments, reviews, customers, sellers, products, category translation |
+| Date arithmetic | `JULIANDAY` for delivery stages and days late, `STRFTIME` for monthly trends |
+| CTEs and `LAG` | Monthly late rate with month-over-month change (query 6) |
+| `CASE WHEN` bucketing | Average review score by days late (query 9) |
+| CTEs for rankings | Worst categories and sellers (queries 10 and 11), late share of 1-star reviews (query 13) |
+| `RANK` window function | Top customer states by orders and revenue (query 14) |
+| Careful filtering | `HAVING` minimum sizes and `COALESCE` for clean, fair comparisons |
 
 ## 🖼️ Query Results Preview
 
@@ -197,3 +229,5 @@ This repository's data and results are shared under the same **CC BY-NC-SA 4.0**
 **Imanathul Reyyan**, BSc Applied Data Analytics, University of Colombo
 
 🌐 [Portfolio](https://imanathulreyyan.github.io) | 💼 [LinkedIn](https://www.linkedin.com/in/imanathul-reyyan)
+
+*Project 9 of 19 in my data analytics portfolio (Excel → SQL → Power BI → combined projects).*
